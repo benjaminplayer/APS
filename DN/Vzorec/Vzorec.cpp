@@ -3,54 +3,6 @@
 
 using namespace std;
 
-
-/*void parse(const string& mask, const string& str)
-{
-    auto const mask_len = mask.length(), t_len = str.length(); // -1 ker je space tudi pobrisan
-
-    //dp[mask_len+1][t_len+1]
-    vector<vector<int> > dp(mask_len + 1, vector<int>(t_len + 1, -1)); // grid of ints init to -1
-
-    for (int i = 0; i <= mask_len; i++)
-    {
-        for (int j = 0; j <= t_len; j++)
-        {
-            // cases za kamor je ali maska ali string prazen
-            // else if: prazen string je lahko valid samo ce je v maski *
-            if (i == 0) dp[i][j] = j;
-            else if (j == 0) dp[i][j] = (mask[i - 1] == '*' && dp[i - 1][0] == 0) ? dp[i - 1][0] : -1;
-
-            // ce je popolno ujemanje ali pa je znak na maski enak ?
-            else if (mask[i - 1] == str[j - 1] || mask[i - 1] == '?') dp[i][j] = dp[i - 1][j - 1];
-            else if (mask[i - 1] == '*') dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
-            else dp[i][j] = -1;
-        }
-    }
-
-    int best_start, best_end = best_start = INT_MAX;
-    for (int j = 1; j <= t_len; j++)
-    {
-        if (dp[mask_len][j] != -1 && dp[mask_len][j] < j)
-        {
-            const int start = dp[mask_len][j];
-            const int end = j-1;
-
-            if (start < best_start)
-            {
-                best_start = start;
-                best_end = end;
-            }
-            if (start == best_start && end < best_end) best_end = end;
-
-        }
-    }
-
-    if (best_start == INT_MAX || best_end == INT_MAX) cout << -1 << '\n';
-    else cout << best_start << ' ' << best_end << '\n';
-
-}*/
-
-
 void parse(const string& mask, const string& str)
 {
     const int m = mask.size(), n = str.size();

@@ -42,7 +42,7 @@ void colorIt(const int n)
 
         while (!s.empty())
         {
-            auto node = s.top(); // obtain the vertex from the stack
+            const auto node = s.top(); // obtain the vertex from the stack
             s.pop();
 
             // iterate through every child, and push it on the stack
